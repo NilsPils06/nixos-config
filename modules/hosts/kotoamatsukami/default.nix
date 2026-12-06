@@ -8,8 +8,7 @@ let
     fonts
     locale
     nh
-    hyprland
-    sddm
+    cosmic
     plymouth
     stylix
     #ollama
@@ -21,7 +20,7 @@ let
     browser
     discord
     minecraft
-    hyprland
+    cosmic
     stylix
     zed
     direnv

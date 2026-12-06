@@ -7,7 +7,6 @@
         gtk.enable = true;
         gnome.enable = true;
         kitty.enable = true;
-        hyprland.enable = true;
         zed.enable = true;
         firefox.profileNames = [ "default" ];
       };
