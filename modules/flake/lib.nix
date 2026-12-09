@@ -28,7 +28,6 @@ in
                 inherit pkgs-stable;
                 inherit (inputs)
                   stylix
-                  caelestia-shell
                   aagl
                   ;
               };

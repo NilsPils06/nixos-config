@@ -10,15 +10,14 @@ My system is built around modern Wayland technologies with a strong focus on a s
 
 * **Package Manager:** [Lix](https://lix.systems/) (A faster, more modern Nix fork) managed via overlays.
 * **Nix Helper:** [nh](https://github.com/viperML/nh) with automatic daily cleanup (`--keep-since 1d --keep 3`).
-* **Window Manager:** [Hyprland](https://hyprland.org/) (Dynamic tiling Wayland compositor with XWayland satellite and portals).
-* **Desktop Shell/Bar:** [Caelestia Shell](https://github.com/caelestia-dots/shell) (Modular desktop shell with status icons, launcher, dashboard, and session drawers).
-* **Login Manager:** SDDM with the *sddm-astronaut-theme* (Wayland enabled).
+* **Desktop Environment:** [COSMIC](https://system76.com/cosmic) (Wayland desktop environment with built-in auto-tiling and XWayland support).
+* **Login Manager:** `cosmic-greeter` (COSMIC's built-in Wayland greeter).
 * **Boot:** Plymouth for a silent, flicker-free themed boot experience and systemd-boot.
 * **Terminal:** Kitty.
 * **Shell:** Zsh with Starship prompt, Zoxide, and extended CLI tools (Bat, Eza, Fastfetch with custom Goku logo, Trash-cli, TLDR, ytm-dl).
 * **Editor & Development:** [Zed](https://zed.dev/) (with language servers for Nix (`nil`), Python (`pyright`), C/C++ (`clangd`), Rust, HTML, R, and Google Antigravity CLI integration), direnv & nix-direnv, and Comma (`nix-index-database`).
 * **Theming:** Globally managed by [Stylix](https://github.com/danth/stylix) using the **Tokyo Night Storm** base16 theme. System-wide fonts are *JetBrainsMono Nerd Font* and *Noto Color Emoji*, paired with *Capitaine Cursors* and *Nordzy* icons.
-* **Applications & Gaming:** Firefox, Vesktop (Discord), Thunar, Steam, Prism Launcher (Minecraft), GIMP, Kdenlive...
+* **Applications & Gaming:** Firefox, Vesktop (Discord), COSMIC Files, Steam, Prism Launcher (Minecraft), GIMP, Kdenlive...
 
 ## 🖥️ Hosts
 
@@ -53,21 +52,20 @@ modules/
     audio.nix                       # PipeWire audio configuration
     cli-utils.nix                   # System CLI utilities (git, btop, tree, unzip, etc.)
     common.nix                      # Bootloader, networking, user account, Lix setup
+    cosmic.nix                      # COSMIC desktop environment & cosmic-greeter
     fonts.nix                       # JetBrainsMono Nerd Font package
-    hyprland.nix                    # Hyprland system config, portal integrations & Thunar
     locale.nix                      # Timezone (Europe/Brussels) and keyboard layout (us alt-intl)
     nh.nix                          # Nh (Nix Helper) integration and auto-cleanup rules
     ollama.nix                      # Local Ollama service with ROCm acceleration
     plymouth.nix                    # Plymouth silent boot splash configuration
-    sddm.nix                        # SDDM display manager with astronaut theme
     stylix.nix                      # NixOS-level Stylix theming
   home-manager/                     # User-specific (Home Manager) modules
     browser.nix                     # Firefox browser configuration
+    cosmic.nix                      # COSMIC keybindings, input, tiling & workspace settings
     direnv.nix                      # Direnv and nix-direnv shell integration
     discord.nix                     # Vesktop Discord client configuration and autostart
     fastfetch.nix                   # Fastfetch configuration with custom Goku logo
     git.nix                         # Git credentials and GitHub CLI integration
-    hyprland.nix                    # Hyprland keybindings, rules, and Caelestia Shell
     kdenlive.nix                    # Video editing and screen recording tools
     minecraft.nix                   # Prism Launcher for Minecraft
     shell.nix                       # Zsh, Starship, Kitty, Zoxide, aliases, and ytm-dl script
@@ -75,28 +73,30 @@ modules/
     zed.nix                         # Zed editor configuration, language servers & ACP agent
 ```
 
-## ⌨️ Main Keybindings (Hyprland)
+## ⌨️ Main Keybindings (COSMIC)
 
-My workflow is heavily keyboard-driven. Here are the primary Hyprland keybindings (`Mod` = Super/Windows key):
+My workflow is heavily keyboard-driven. Here are the primary COSMIC keybindings (`Mod` = Super/Windows key):
 
 | Keybinding | Action |
 | :--- | :--- |
 | `Mod + Return` | Open Terminal (Kitty) |
-| `Mod + Q` | Close active window (`killactive`) |
+| `Mod + Q` | Close active window |
 | `Mod + Shift + F` | Toggle fullscreen |
-| `Mod + D` | Open App Launcher (Caelestia drawer) |
-| `Mod + S` | Toggle Dashboard (Caelestia drawer) |
-| `Mod + Shift + E` | Open Session / Power Menu (Caelestia drawer) |
+| `Mod + D` | Open App Launcher (COSMIC Launcher) |
+| `Mod + S` | Toggle Workspace Overview |
+| `Mod + Shift + E` | Open Power Dialog (`cosmic-osd shutdown`) |
 | `Mod + B` | Open Browser (Firefox) |
-| `Mod + F` | Open File Manager (Thunar) |
+| `Mod + F` | Open File Manager (COSMIC Files) |
 | `Mod + X` | Toggle floating mode for active window |
-| `Mod + Tab` | Cycle to next window (`cyclenext`) |
+| `Mod + Tab` | Window Switcher (next) |
+| `Alt + Tab` | Window Switcher (next) |
+| `Alt + Shift + Tab` | Window Switcher (previous) |
 | `Mod + Left / Right` | Switch to previous / next workspace |
 | `Mod + 1 to 9` | Switch to workspace 1–9 |
 | `Mod + Shift + 1 to 9` | Move active window to workspace 1–9 |
-| `XF86AudioMute` | Toggle audio mute (`wpctl`) |
-| `XF86AudioRaiseVolume` / `LowerVolume` | Raise / lower audio volume by 5% (`wpctl`) |
-| `XF86MonBrightnessUp` / `Down` | Raise / lower display brightness by 5% (`brightnessctl`) |
+| `XF86AudioMute` | Toggle audio mute |
+| `XF86AudioRaiseVolume` / `LowerVolume` | Raise / lower audio volume |
+| `XF86MonBrightnessUp` / `Down` | Raise / lower display brightness |
 
 ## 🚀 Installation & Usage
 
