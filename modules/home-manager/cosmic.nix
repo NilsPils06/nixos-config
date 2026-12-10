@@ -8,8 +8,6 @@
         wireplumber
       ];
 
-      programs.kitty.enable = true;
-
       xdg.configFile = {
         # Custom keyboard shortcuts (merged on top of COSMIC defaults)
         # Defaults already cover:

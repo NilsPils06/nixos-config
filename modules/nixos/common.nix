@@ -23,9 +23,6 @@
       };
 
       nixpkgs.config.allowUnfree = true;
-      nixpkgs.config.permittedInsecurePackages = [
-        "electron-38.8.4"
-      ];
 
       services.udev.packages = [ pkgs.brightnessctl ];
       networking.networkmanager.enable = true;

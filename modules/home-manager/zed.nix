@@ -67,7 +67,7 @@
             };
             "Python" = {
               "language_servers" = [ "pyright" ];
-              "format_on_save" = "off";
+              "format_on_save" = "on";
             };
             "C" = {
               "language_servers" = [ "clangd" ];
